@@ -36,7 +36,7 @@
     heading.querySelector('.project-title').replaceWith(title);
     fragment.append(heading);
 
-    for (const selector of ['.project-meta', '.project-tech-stack', '.project-description']) {
+    for (const selector of ['.project-meta', '.project-environment, .project-tech-stack', '.project-description']) {
       const element = card.querySelector(selector);
       if (element) fragment.append(element.cloneNode(true));
     }
