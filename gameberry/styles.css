@@ -1,0 +1,102 @@
+.application-page {
+  width: min(calc(100% - 96px), 1120px);
+  margin-inline: auto;
+}
+
+.application-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+
+.application-header p { margin: 0; }
+.application-header span { margin-left: 16px; color: var(--muted); }
+.application-header a { flex-shrink: 0; color: var(--muted); }
+.application-header a:hover { color: var(--accent); }
+.application-answer { padding-block: 64px 40px; }
+.application-project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.application-label {
+  margin: 0;
+  color: var(--accent);
+  font-size: .875rem;
+  letter-spacing: .12em;
+}
+
+.application-answer h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.5;
+  letter-spacing: -.045em;
+}
+
+.application-answer h2 {
+  margin: 36px 0 20px;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.6;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+
+.application-answer h2 span { color: var(--accent); }
+.answer-copy {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 2px solid var(--accent);
+  font-size: 1.0625rem;
+  line-height: 2;
+  letter-spacing: -.025em;
+  scroll-margin-top: 24px;
+}
+
+.answer-copy > span { display: block; }
+.application-gameplay { margin: 44px 0 0; }
+.application-gameplay img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.application-gameplay figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .application-page { width: calc(100% - 40px); }
+  .application-header { align-items: flex-start; gap: 16px; padding-block: 20px; }
+  .application-header span { display: block; margin-left: 0; }
+  .application-header a { font-size: .875rem; }
+  .application-answer { padding-top: 40px; }
+  .desktop-break { display: none; }
+  .application-answer h2 { margin-top: 28px; }
+  .answer-copy { padding-left: 16px; font-size: 1rem; line-height: 1.85; }
+  .answer-copy > span + span { margin-top: 10px; }
+  .application-gameplay { margin-top: 32px; }
+}
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; color: black; }
+  .application-page { width: 100%; }
+  .application-header a, .skip-link { display: none; }
+  .application-label, .application-answer h2 span { color: #344a1b; }
+  .application-answer { padding-block: 24px 0; }
+  .answer-copy { font-size: 10pt; border-color: #344a1b; }
+  .application-gameplay { margin-top: 24px; break-inside: avoid; }
+  .application-header span, .application-gameplay figcaption { color: #444; }
+}
